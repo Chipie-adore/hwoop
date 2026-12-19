@@ -71,3 +71,5 @@ poetry run pytest
 ```bash
 poetry run flake8
 ```
+
+Изменения для первого Pull Request.
