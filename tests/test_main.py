@@ -9,7 +9,6 @@ def test_product_init():
         5)
     product2 = Product(
         "Iphone 15",
-
         "512GB, Gray space",
         210000.0,
         8)
@@ -62,7 +61,11 @@ def test_category_init():
                                      "не только коммуникации, "
                                      "но и получения дополнительных "
                                      "функций для удобства жизни")
-    assert category1.products == [product1, product2, product3]
+    assert category1.products == (
+        "Samsung Galaxy S23 Ultra, 180000.0 руб. Остаток: 5 шт.\n"
+        "Iphone 15, 210000.0 руб. Остаток: 8 шт.\n"
+        "Xiaomi Redmi Note 11, 31000.0 руб. Остаток: 14 шт.\n"
+    )
 
 
 def test_products_count():
@@ -140,3 +143,77 @@ def test_category_count():
         [product1, product2, product3])
 
     assert Category.category_count == 2
+
+
+def test_product_price_getter():
+    product = Product("Samsung", "256GB", 100000, 5)
+
+    assert product.price == 100000
+
+
+def test_product_price_setter():
+    product = Product("Samsung", "256GB", 100000, 5)
+
+    product.price = 90000
+
+    assert product.price == 90000
+
+
+def test_product_price_setter_invalid(capsys):
+    product = Product("Samsung", "256GB", 100000, 5)
+
+    product.price = 0
+
+    assert product.price == 100000
+    assert (
+        capsys.readouterr().out.strip()
+        == "Цена не должна быть нулевая или отрицательная"
+    )
+
+
+def test_new_product():
+    product_data = {
+        "name": "Samsung",
+        "description": "256GB",
+        "price": 100000,
+        "quantity": 5
+    }
+
+    product = Product.new_product(product_data)
+
+    assert isinstance(product, Product)
+    assert product.name == "Samsung"
+    assert product.description == "256GB"
+    assert product.price == 100000
+    assert product.quantity == 5
+
+
+def test_add_product():
+    Category.product_count = 0
+
+    category = Category("Смартфоны", "Описание")
+
+    product = Product("Samsung", "256GB", 100000, 5)
+
+    result = category.add_product(product)
+
+    assert result is None
+    assert Category.product_count == 1
+    assert "Samsung" in category.products
+
+
+def test_products_getter():
+    category = Category("Смартфоны", "Описание")
+
+    product1 = Product("Samsung", "256GB", 100000, 5)
+    product2 = Product("iPhone", "512GB", 120000, 3)
+
+    category.add_product(product1)
+    category.add_product(product2)
+
+    expected = (
+        "Samsung, 100000 руб. Остаток: 5 шт.\n"
+        "iPhone, 120000 руб. Остаток: 3 шт.\n"
+    )
+
+    assert category.products == expected
