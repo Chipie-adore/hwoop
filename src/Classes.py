@@ -1,4 +1,3 @@
-
 class Product:
     name: str
     description: str
@@ -9,6 +8,21 @@ class Product:
         self.description = description
         self.__price = price
         self.quantity = quantity
+
+    def __str__(self):
+        return (
+            f"{self.name}, {self.price} руб. "
+            f"Остаток: {self.quantity} шт."
+        )
+
+    def __add__(self, other):
+        if not isinstance(other, Product):
+            return NotImplemented
+
+        return (
+            self.price * self.quantity
+            + other.price * other.quantity
+        )
 
     @property
     def price(self):
@@ -47,6 +61,16 @@ class Category:
         if products:
             for product in products:
                 self.add_product(product)
+
+    def __str__(self):
+        total_quantity = sum(
+            product.quantity for product in self.__products
+        )
+
+        return (
+            f"{self.name}, количество продуктов: "
+            f"{total_quantity} шт."
+        )
 
     def add_product(self, product):
         self.__products.append(product)
