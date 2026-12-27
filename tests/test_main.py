@@ -217,3 +217,28 @@ def test_products_getter():
     )
 
     assert category.products == expected
+
+def test_product_str():
+    product = Product("Samsung", "256GB", 100000, 5)
+
+    assert str(product) == (
+        "Samsung, 100000 руб. Остаток: 5 шт."
+    )
+
+
+def test_category_str():
+    product1 = Product("Samsung", "256GB", 100000, 5)
+    product2 = Product("iPhone", "512GB", 120000, 3)
+
+    category = Category("Смартфоны", "Описание", [product1, product2])
+
+    assert str(category) == (
+        "Смартфоны, количество продуктов: 8 шт."
+    )
+
+
+def test_product_add():
+    product1 = Product("Samsung", "256GB", 100000, 5)
+    product2 = Product("iPhone", "512GB", 120000, 3)
+
+    assert product1 + product2 == 860000
